@@ -101,6 +101,7 @@ if ($stmt) {
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
       <h1 class="h3 mb-0">Quizzes</h1>
       <?php if (is_admin()): ?>
+        <a href="questions.php" class="btn btn-outline-secondary">Questions</a> 
         <a href="quiz_create.php" class="btn btn-primary">+ Create Quiz</a>
       <?php endif; ?>
     </div>

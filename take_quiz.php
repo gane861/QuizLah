@@ -43,6 +43,22 @@ $questions = $_SESSION[$sessionKey] ?? null;
 $apiNotice = '';
 
 if (!is_array($questions) || empty($questions) || $_SERVER['REQUEST_METHOD'] === 'GET') {
+  //mira's part | Questions added by admin
+      $qStmt = mysqli_prepare($conn, 'SELECT question_text, option_a, option_b, option_c, option_d, correct_option FROM questions WHERE quiz_id = ? ORDER BY id');
+    mysqli_stmt_bind_param($qStmt, 'i', $quizId);
+    mysqli_stmt_execute($qStmt);
+    $qResult = mysqli_stmt_get_result($qStmt);
+    while ($row = mysqli_fetch_assoc($qResult)) {
+        $options = [(string) $row['option_a'], (string) $row['option_b'], (string) $row['option_c'], (string) $row['option_d']];
+        $questions[] = [
+            'index'    => count($questions),
+            'question' => (string) $row['question_text'],
+            'options'  => $options,
+            'answer'   => $options[array_search($row['correct_option'], ['A', 'B', 'C', 'D'], true)],
+        ];
+    }
+    mysqli_stmt_close($qStmt);
+  //mira's part ended
     $questions = [];
     $catId = $quiz['api_category_id'] !== null ? (int) $quiz['api_category_id'] : 0;
     $diff = in_array((string) $quiz['difficulty'], ['easy', 'medium', 'hard'], true)
@@ -61,9 +77,9 @@ if (!is_array($questions) || empty($questions) || $_SERVER['REQUEST_METHOD'] ===
             'header'  => "User-Agent: QuizLah-BCI2323/1.0\r\n",
         ],
     ]);
-    $raw = @file_get_contents('https://opentdb.com/api.php?' . $query, false, $ctx);
+$raw = $catId > 0 ? @file_get_contents('https://opentdb.com/api.php?' . $query, false, $ctx) : false;
 
-    if ($raw !== false) {
+    if (empty($questions) && $raw !== false) {
         $data = json_decode($raw, true);
         if (is_array($data) && (int) ($data['response_code'] ?? -1) === 0 && !empty($data['results'])) {
             foreach ($data['results'] as $idx => $item) {
@@ -84,7 +100,7 @@ if (!is_array($questions) || empty($questions) || $_SERVER['REQUEST_METHOD'] ===
         }
     }
 
-    if (empty($questions)) {
+if (empty($questions) && $catId > 0) {
         $apiNotice = 'Live Open Trivia DB questions were unavailable; showing a local fallback question.';
         $questions = [
             [
@@ -189,6 +205,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="take_quiz.php?id=<?= (int) $quiz['id'] ?>" class="btn btn-primary">Retake Quiz</a>
         <a href="quizzes.php" class="btn btn-outline-secondary">Back to Quizzes</a>
       </div>
+
+      <?php elseif (empty($questions)): ?>
+  <div class="alert alert-info">
+    No questions available yet. Please create a question first.
+    <?php if (is_admin()): ?>
+      <a href="question_create.php" class="alert-link"> Create Question</a>
+    <?php endif; ?>
+  </div>
     <?php else: ?>
       <form method="post" action="take_quiz.php?id=<?= (int) $quiz['id'] ?>">
         <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
