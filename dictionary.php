@@ -391,7 +391,7 @@ footer {
     <!-- Back Button -->
     <div class="back-area">
 
-        <a href="../index.php" class="back-button">
+        <a href="index.php" class="back-button">
             ← Back to Home
         </a>
 
