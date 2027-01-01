@@ -1,0 +1,448 @@
+/* pages.css: homepage, shared navbar/footer and study materials pages.
+   Loaded after style.css and uses its colours (the --ql-... variables),
+   so changing a colour there changes these pages too. */
+ 
+/* ---------- 1. Page frame ---------- */
+/* Keeps the footer at the bottom */
+.ql-page {
+    display: flex;
+    flex-direction: column;
+}
+ 
+.ql-page main {
+    flex: 1;
+}
+ 
+.ql-page main a:not(.btn, .nav-link) {
+    font-weight: 600;
+    text-decoration: underline;
+}
+ 
+.ql-page h1,
+.ql-page h2,
+.ql-page h3 {
+    text-wrap: balance;
+}
+ 
+.ql-page :focus-visible {
+    outline: 3px solid var(--ql-blue);
+    outline-offset: 2px;
+}
+ 
+.ql-navbar :focus-visible,
+.hero-text ~ .btn:focus-visible {
+    outline-color: #fff;
+}
+ 
+.skip-link {
+    position: absolute;
+    left: -999px;
+    z-index: 10;
+    padding: 12px 16px;
+    background: #fff;
+}
+ 
+.skip-link:focus {
+    left: 8px;
+    top: 8px;
+}
+ 
+.ql-navbar .nav-link {
+    color: #fff;
+}
+ 
+.ql-navbar a.nav-link:hover,
+.ql-navbar .nav-link.active {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+ 
+.ql-navbar .nav-link.active {
+    font-weight: 700;
+}
+ 
+.ql-navbar .nav-soon {
+    color: #d3e0f7;
+}
+ 
+.nav-user {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    color: #fff;
+    font-size: 0.875rem;
+}
+ 
+.ql-footer {
+    padding: 24px 0;
+    background: var(--ql-blue);
+    color: #fff;
+}
+ 
+.ql-footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+ 
+/* ---------- 2. Homepage ---------- */
+.hero {
+    padding: 72px 0 80px;
+    background: var(--ql-blue-dark);
+    color: #fff;
+}
+ 
+.hero h1 {
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+ 
+.hero-text {
+    max-width: 34em;
+    margin: 20px 0 28px;
+    font-size: 1.125rem;
+    line-height: 1.65;
+}
+ 
+.question {
+    padding: 24px;
+    border-radius: var(--ql-radius);
+    background: var(--ql-surface);
+    color: var(--ql-ink);
+    scroll-margin-top: 16px;
+}
+ 
+.question-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.875rem;
+}
+ 
+.question legend {
+    margin: 16px 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+ 
+.question .btn {
+    margin-top: 12px;
+}
+ 
+.question code {
+    color: inherit;
+    font-size: 1em;
+}
+ 
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    margin-bottom: 8px;
+    padding: 8px 14px;
+    border: 1px solid #7c8b9c;
+    border-radius: var(--ql-radius-sm);
+    cursor: pointer;
+}
+ 
+.option:hover {
+    border-color: var(--ql-blue);
+}
+ 
+.option input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--ql-blue);
+}
+ 
+.option:has(input:checked) {
+    border-color: var(--ql-blue);
+    background: var(--ql-blue-soft);
+}
+ 
+.result {
+    margin: 16px 0 0;
+}
+ 
+.result.correct strong {
+    color: var(--ql-accent-4);
+}
+ 
+.result.wrong strong {
+    color: #b42318;
+}
+ 
+.features {
+    padding-block: 72px;
+}
+ 
+.features p {
+    max-width: 36em;
+    line-height: 1.65;
+}
+ 
+.levels {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+ 
+.levels li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 0;
+}
+ 
+.levels .badge {
+    width: 80px;
+}
+ 
+.feature-small {
+    padding: 24px 0;
+    border-top: 1px solid #b9cfab;
+}
+ 
+.feature-small:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+ 
+.feature-small h3 {
+    font-size: 1.25rem;
+}
+ 
+.feature-small p {
+    margin-bottom: 8px;
+}
+ 
+.soon {
+    color: var(--ql-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+ 
+.sdg {
+    padding: 56px 0;
+    background: var(--ql-surface);
+}
+ 
+.sdg p {
+    max-width: 42em;
+    margin: 16px 0 0;
+    line-height: 1.7;
+}
+ 
+/* ---------- 3. Study materials pages ---------- */
+.page {
+    padding-block: 32px 64px;
+}
+ 
+.page-narrow {
+    max-width: 720px;
+}
+ 
+.page-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px 32px;
+    margin-bottom: 28px;
+}
+ 
+.page-top p {
+    margin: 0;
+}
+ 
+.page-buttons,
+.note-buttons,
+.note-buttons form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+ 
+.page .form-control,
+.page .form-select {
+    border-color: #7c8b9c;
+}
+ 
+.page .btn-outline-primary {
+    --bs-btn-color: var(--ql-blue);
+    --bs-btn-border-color: var(--ql-blue);
+    --bs-btn-hover-bg: var(--ql-blue);
+    --bs-btn-hover-border-color: var(--ql-blue);
+}
+ 
+.page .btn-outline-danger {
+    --bs-btn-color: #b42318;
+    --bs-btn-border-color: #b42318;
+    --bs-btn-hover-bg: #b42318;
+    --bs-btn-hover-border-color: #b42318;
+}
+ 
+.page .invalid-feedback {
+    color: #b42318;
+}
+ 
+/* White box: only for the form and the dictionary */
+.panel {
+    padding: 24px;
+    border-radius: var(--ql-radius);
+    background: var(--ql-surface);
+}
+ 
+.panel h2 {
+    font-size: 1.25rem;
+}
+ 
+.word-row {
+    display: flex;
+    gap: 8px;
+}
+ 
+.word-row .btn {
+    flex-shrink: 0;
+}
+ 
+#word-result {
+    overflow-wrap: anywhere;
+}
+ 
+#word-result > :first-child {
+    margin-top: 20px;
+}
+ 
+#word-result > :last-child {
+    margin-bottom: 0;
+}
+ 
+#word-result h3 {
+    font-size: 1.25rem;
+}
+ 
+#word-result ol {
+    padding-left: 1.25rem;
+}
+ 
+#word-result .word-type {
+    margin-bottom: 4px;
+    font-style: italic;
+}
+ 
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+ 
+.search-title {
+    flex: 1 1 220px;
+}
+ 
+/* One note. Lines between notes instead of a card for each one. */
+.note {
+    padding: 24px 0;
+    border-top: 1px solid #b9cfab;
+    overflow-wrap: anywhere;
+}
+ 
+.note h2 {
+    margin-bottom: 4px;
+    font-size: 1.25rem;
+}
+ 
+.note-info {
+    margin-bottom: 12px;
+    color: #4b5563;
+}
+ 
+.note-text {
+    max-width: 42em;
+    margin-top: 8px;
+    line-height: 1.65;
+}
+ 
+.note summary {
+    min-height: 32px;
+    color: var(--ql-blue);
+    font-weight: 600;
+}
+ 
+.note-row {
+    display: grid;
+    grid-template-columns: 1fr 100px auto;
+    align-items: center;
+    gap: 16px 24px;
+}
+ 
+.note-row .note-info {
+    margin: 0;
+}
+ 
+.empty {
+    padding: 32px 0;
+    border-top: 1px solid #b9cfab;
+}
+ 
+/* Status labels. badge-pending is already in style.css. */
+.badge-approved,
+.badge-rejected {
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+ 
+.badge-approved {
+    background: var(--ql-accent-4);
+}
+ 
+.badge-rejected {
+    background: #b42318;
+}
+ 
+.status-tabs {
+    --bs-nav-tabs-border-color: #b9cfab;
+}
+ 
+.status-tabs + .note,
+.status-tabs + .empty {
+    border-top: 0;
+}
+ 
+/* ---------- 4. Small screens ---------- */
+@media (max-width: 991px) {
+    .hero {
+        padding: 40px 0 48px;
+    }
+ 
+    .features {
+        padding-block: 48px;
+    }
+ 
+    .nav-user {
+        padding: 8px 0;
+    }
+}
+ 
+@media (max-width: 767px) {
+    .note-row {
+        grid-template-columns: 1fr auto;
+    }
+ 
+    .note-row .note-buttons {
+        grid-column: 1 / -1;
+    }
+}
+ 
