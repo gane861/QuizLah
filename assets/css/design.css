@@ -1,0 +1,151 @@
+/* QuizLah - Green & Blue Theme */
+
+:root {
+    --primary-blue: #0D47A1;
+    --dark-blue: #123B75;
+    --button-blue: #1565C0;
+    --light-blue: #B3E5FC;
+    --background-green: #E8F8DC;
+    --soft-green: #D1F2C2;
+    --success-green: #4CAF50;
+    --white: #FFFFFF;
+    --text-dark: #243B5A;
+    --border-color: #D5E3EE;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-green);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 30px;
+}
+
+/* Headings */
+
+h1 {
+    color: var(--primary-blue);
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+h2 {
+    color: var(--dark-blue);
+}
+
+h3 {
+    color: var(--primary-blue);
+}
+
+/* Cards, Forms and Tables */
+
+form, table, .card {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(13, 71, 161, 0.08);
+    margin-bottom: 25px;
+}
+
+/* Input Fields */
+
+input, select, textarea {
+    padding: 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin: 5px 0 15px;
+    font-family: Arial, sans-serif;
+    background-color: var(--white);
+    color: var(--text-dark);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--button-blue);
+    box-shadow: 0 0 5px rgba(21, 101, 192, 0.2);
+}
+
+/* Buttons */
+
+button, input[type="submit"] {
+    background-color: var(--button-blue);
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: var(--primary-blue);
+    transform: translateY(-1px);
+}
+
+/* Links */
+
+a {
+    color: var(--button-blue);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    color: var(--primary-blue);
+    text-decoration: underline;
+}
+
+/* Table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+}
+
+th {
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background-color: #F3FAF0;
+}
+
+tr:hover {
+    background-color: #E1F2FF;
+}
+
+/* Lists */
+
+ul {
+    line-height: 2;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    form, .card {
+        padding: 15px;
+    }
+}
