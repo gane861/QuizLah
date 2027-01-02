@@ -223,7 +223,7 @@ include __DIR__ . '/includes/header.php';
 
                 <?php if (page_ready('dictionary.php')): ?>
 
-                    <a href="dictionary.php">
+                    <a href="/QuizLah/dictionary.php">
                         Explore today's term
                     </a>
 
