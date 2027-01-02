@@ -717,7 +717,7 @@ body {
 
 </div>
 
-<a href="../index.php" class="back-link">
+<a href="index.php" class="back-link">
     ← Back to Home
 </a>
 
